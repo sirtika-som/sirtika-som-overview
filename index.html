@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The SIRTIKA Sales Operating Model — How a modern B2B sales engine actually runs. Five functions: TARGET, ENGAGE, CLOSE, GOVERN, SCALE.">
+<meta property="og:title" content="SIRTIKA — The Sales Operating Model">
+<meta property="og:description" content="Most companies have salespeople. Few have a sales engine. The five functions that make a sales engine repeatable.">
+<meta property="og:type" content="website">
+<title>The Sales Operating Model — SIRTIKA Revenue Growth Architecture</title>
+<style>
+  /* ============ NAVY/GOLD PALETTE ============ */
+  :root {
+    --carbon: #1A1A1A;
+    --cloud: #FFFFFF;
+    --navy: #1C3D5A;
+    --navy-deep: #142C42;
+    --navy-darker: #0E2030;
+    --gold: #B8860B;
+    --gold-bright: #D4A017;
+    --gold-pale: #FDF6E3;
+    --stone: #F5F5F5;
+    --slate: #333333;
+    --light-slate: #666666;
+    --without-bg: #FBEFEF;
+    --without-border: #C95757;
+    --card-border: #E5E5E5;
+    --line: #D9D9D9;
+    --shadow: rgba(20, 44, 66, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+    color: var(--carbon);
+    background: var(--cloud);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ STICKY NAV ============ */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+  .topnav .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--gold);
+  }
+  .topnav .brand-name {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+  }
+  .topnav .brand-tag {
+    color: var(--cloud);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+  .topnav .nav-links {
+    display: flex;
+    gap: 4px;
+    font-size: 0.85rem;
+  }
+  .topnav .nav-links a {
+    color: var(--cloud);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .topnav .nav-links a:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  .topnav .cta-link {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 8px 16px !important;
+  }
+  .topnav .cta-link:hover {
+    background: var(--gold-bright);
+  }
+  @media (max-width: 720px) {
+    .topnav .brand-tag { display: none; }
+    .topnav .nav-links { gap: 2px; }
+    .topnav .nav-links a { padding: 6px 8px; font-size: 0.78rem; }
+    .topnav .cta-link { padding: 6px 12px !important; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--navy-deep);
+    color: var(--cloud);
+    padding: 72px 24px 64px;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--gold);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: var(--gold);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    opacity: 0.85;
+  }
+  .hero-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .brand-block {
+    margin-bottom: 36px;
+  }
+  .hero .brand-name {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+  .hero .brand-tag {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--cloud);
+    font-size: 0.95rem;
+    margin-top: 4px;
+    opacity: 0.85;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+    display: inline-block;
+  }
+  .hero .eyebrow {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    font-size: 0.78rem;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    line-height: 1.05;
+    color: var(--cloud);
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+  .hero .subtitle {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--cloud);
+    opacity: 0.9;
+    margin-bottom: 48px;
+  }
+  .hero .center-line {
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--cloud);
+    margin-bottom: 24px;
+  }
+
+  /* Five function tiles */
+  .functions-row {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+  @media (min-width: 600px) { .functions-row { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .functions-row { grid-template-columns: repeat(5, 1fr); } }
+  .func-tile {
+    background: var(--navy);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .func-tile:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+  }
+  .func-tile:hover .func-name,
+  .func-tile:hover .func-desc {
+    color: var(--navy);
+  }
+  .func-name {
+    font-weight: 800;
+    color: var(--cloud);
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+  }
+  .func-desc {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .functions-caption {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--cloud);
+    opacity: 0.85;
+    font-size: 0.95rem;
+  }
+
+  /* "What this document covers" box */
+  .covers-box {
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 24px 28px;
+    background: rgba(184, 134, 11, 0.08);
+    margin-top: 32px;
+  }
+  .covers-box .label {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+  }
+  .covers-box ul {
+    list-style: none;
+  }
+  .covers-box li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    color: var(--cloud);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .covers-box li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 11px;
+  }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    padding: 72px 24px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section.alt {
+    background: var(--stone);
+  }
+  .section.dark {
+    background: var(--navy-deep);
+    color: var(--cloud);
+  }
+
+  /* Section banner (navy bar with title + subtitle) */
+  .section-banner {
+    background: var(--navy);
+    color: var(--cloud);
+    padding: 18px 26px;
+    border-radius: 6px;
+    margin-bottom: 32px;
+    border-left: 4px solid var(--gold);
+  }
+  .section-banner h2 {
+    font-weight: 800;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  .section-banner .subtitle {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.95rem;
+  }
+
+  /* ============ WITHOUT/WITH COMPARE ============ */
+  .compare-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 800px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
+  .compare-side {
+    background: var(--cloud);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+  .compare-side .head {
+    padding: 14px 20px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    font-size: 0.92rem;
+  }
+  .compare-side.without .head {
+    background: var(--navy);
+    color: var(--cloud);
+  }
+  .compare-side.with .head {
+    background: var(--cloud);
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+  }
+  .compare-side ul {
+    list-style: none;
+    padding: 20px 22px;
+  }
+  .compare-side li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: var(--slate);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .compare-side.without li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--without-border);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .compare-side.with li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    background: var(--navy-deep);
+    color: var(--cloud);
+    padding: 36px 28px;
+    border-radius: 10px;
+    margin-top: 40px;
+    text-align: center;
+  }
+  .pull-quote .quote-text {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    margin-bottom: 8px;
+  }
+  .pull-quote .quote-caption {
+    color: var(--cloud);
+    opacity: 0.85;
+    font-size: 0.95rem;
+  }
+
+  /* ============ FIVE FUNCTIONS DETAIL ============ */
+  .functions-detail {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 600px) { .functions-detail { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .functions-detail { grid-template-columns: repeat(5, 1fr); } }
+
+  .function-card {
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 24px 18px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .function-card:hover { transform: translateY(-4px); }
+  .function-card .fc-name {
+    color: var(--cloud);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  .function-card .fc-q {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .function-card .fc-detail {
+    color: var(--cloud);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    opacity: 0.92;
+  }
+
+  /* Questions list */
+  .questions-block {
+    background: var(--cloud);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 28px 26px;
+  }
+  .questions-block h3 {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  .question-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--card-border);
+    align-items: start;
+  }
+  .question-row:first-of-type { border-top: none; }
+  .question-row .q-tag {
+    background: var(--gold);
+    color: var(--cloud);
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 0.75rem;
+    padding: 6px 0;
+    border-radius: 4px;
+  }
+  .question-row .q-text {
+    color: var(--slate);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .gap-line {
+    text-align: center;
+    margin-top: 28px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .gap-line em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ============ WHAT GETS INSTALLED ============ */
+  .install-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 600px) { .install-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .install-grid { grid-template-columns: repeat(5, 1fr); } }
+
+  .install-col {
+    background: var(--cloud);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+  }
+  .install-col .head {
+    background: var(--navy);
+    color: var(--cloud);
+    text-align: center;
+    padding: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 0.95rem;
+  }
+  .install-col ul {
+    list-style: none;
+    padding: 16px 18px;
+  }
+  .install-col li {
+    padding: 10px 0 10px 20px;
+    position: relative;
+    color: var(--carbon);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .install-col li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.65rem;
+    top: 13px;
+  }
+
+  .install-note {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .install-note .head {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .install-note p {
+    color: var(--slate);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* ============ WHO THIS IS FOR ============ */
+  .checklist {
+    background: var(--cloud);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 28px 26px;
+  }
+  .checklist-item {
+    padding: 14px 0 14px 36px;
+    position: relative;
+    border-top: 1px solid var(--card-border);
+    color: var(--slate);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .checklist-item:first-child { border-top: none; }
+  .checklist-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 18px; height: 18px;
+    border: 2px solid var(--gold);
+    border-radius: 3px;
+  }
+
+  /* ============ HOW WE WORK ============ */
+  .process-row {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+  @media (min-width: 700px) { .process-row { grid-template-columns: repeat(3, 1fr); } }
+
+  .process-card {
+    background: var(--stone);
+    border-radius: 10px;
+    padding: 24px 22px;
+    position: relative;
+  }
+  .process-num {
+    background: var(--gold);
+    color: var(--cloud);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .process-card h4 {
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .process-card .process-tag {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+  .process-card p {
+    color: var(--slate);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* ============ CTA ============ */
+  .cta {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--cloud);
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .cta-inner { max-width: 720px; margin: 0 auto; }
+  .cta h2 {
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    margin-bottom: 14px;
+    color: var(--cloud);
+  }
+  .cta .lead {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .cta-btn:hover {
+    background: var(--cloud);
+    transform: translateY(-2px);
+  }
+  .cta-contact {
+    margin-top: 28px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .cta-contact a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 8px;
+  }
+  .cta-contact .author {
+    color: var(--cloud);
+    opacity: 0.85;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+    margin-top: 8px;
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--carbon);
+    color: var(--cloud);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 6px;
+    font-weight: 600;
+  }
+  footer .meta {
+    opacity: 0.6;
+    margin-top: 10px;
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="topnav">
+  <a href="#top" class="brand">
+    <span class="brand-name">SIRTIKA™</span>
+    <span class="brand-tag">Sales Operating Model</span>
+  </a>
+  <div class="nav-links">
+    <a href="#why">Why</a>
+    <a href="#functions">Functions</a>
+    <a href="#install">Install</a>
+    <a href="#who">Who for</a>
+    <a href="#start" class="cta-link">Start →</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="brand-block">
+      <div class="brand-name">SIRTIKA™</div>
+      <div class="brand-tag">Revenue Growth Architecture</div>
+    </div>
+    <div class="eyebrow">A SIRTIKA OVERVIEW</div>
+    <h1>The Sales<br>Operating Model</h1>
+    <div class="subtitle">How a modern B2B sales engine actually runs.</div>
+
+    <div class="center-line">Most companies have salespeople. Few have a sales engine.</div>
+
+    <div class="functions-row">
+      <div class="func-tile">
+        <div class="func-name">TARGET</div>
+        <div class="func-desc">Who to sell to</div>
+      </div>
+      <div class="func-tile">
+        <div class="func-name">ENGAGE</div>
+        <div class="func-desc">How to reach them</div>
+      </div>
+      <div class="func-tile">
+        <div class="func-name">CLOSE</div>
+        <div class="func-desc">How to win</div>
+      </div>
+      <div class="func-tile">
+        <div class="func-name">GOVERN</div>
+        <div class="func-desc">How to control</div>
+      </div>
+      <div class="func-tile">
+        <div class="func-name">SCALE</div>
+        <div class="func-desc">How to grow</div>
+      </div>
+    </div>
+    <div class="functions-caption">Five functions. One operating system.</div>
+
+    <div class="covers-box">
+      <div class="label">WHAT THIS DOCUMENT COVERS</div>
+      <ul>
+        <li>What a Sales Operating Model is — and why a CRM is not one.</li>
+        <li>The five functions that make a sales engine repeatable.</li>
+        <li>The deliverables that get installed and handed over.</li>
+        <li>What changes in the business when the SOM is running.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WHY SOM EXISTS ============ -->
+<section class="section alt" id="why">
+  <div class="container">
+    <div class="section-banner">
+      <h2>MOST SALES TEAMS DON'T HAVE A SYSTEM. THEY HAVE HABITS.</h2>
+      <div class="subtitle">Why a Sales Operating Model exists</div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-side without">
+        <div class="head">WITHOUT A SALES OPERATING MODEL</div>
+        <ul>
+          <li>Every salesperson runs their own version of the process.</li>
+          <li>The CRM is filled in for compliance, not for decisions.</li>
+          <li>Pipeline reviews argue about what the number means.</li>
+          <li>Deals slip silently. Team finds out at month-end.</li>
+          <li>The CEO has to ask three people to know where things stand.</li>
+          <li>When someone leaves, the knowledge leaves with them.</li>
+        </ul>
+      </div>
+      <div class="compare-side with">
+        <div class="head">WITH A SALES OPERATING MODEL</div>
+        <ul>
+          <li>One documented way to sell, used by everyone on the team.</li>
+          <li>Pipeline reflects reality — stages have entry / exit criteria.</li>
+          <li>Reviews focus on actions, not arguments about data.</li>
+          <li>Slipping deals get caught at the weekly cadence.</li>
+          <li>The CEO opens one dashboard and knows where the engine stands.</li>
+          <li>When someone leaves, the system stays. New hire ramps in 30 days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <div class="quote-text">"A CRM is a database. An operating model is a system."</div>
+      <div class="quote-caption">Most companies have the database. Few have the system.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIVE FUNCTIONS ============ -->
+<section class="section" id="functions">
+  <div class="container">
+    <div class="section-banner">
+      <h2>FIVE FUNCTIONS THAT MAKE A SALES ENGINE REPEATABLE</h2>
+      <div class="subtitle">Each function answers one question. Together they form the operating system.</div>
+    </div>
+
+    <div class="functions-detail">
+      <div class="function-card">
+        <div class="fc-name">TARGET</div>
+        <div class="fc-q">Who to sell to</div>
+        <div class="fc-detail">ICP and named accounts, tiered.</div>
+      </div>
+      <div class="function-card">
+        <div class="fc-name">ENGAGE</div>
+        <div class="fc-q">How to reach them</div>
+        <div class="fc-detail">Personas, pitches, outbound system.</div>
+      </div>
+      <div class="function-card">
+        <div class="fc-name">CLOSE</div>
+        <div class="fc-q">How to win</div>
+        <div class="fc-detail">Stage-gate, proposal, objection handling.</div>
+      </div>
+      <div class="function-card">
+        <div class="fc-name">GOVERN</div>
+        <div class="fc-q">How to control</div>
+        <div class="fc-detail">Weekly + monthly cadence. Dashboard.</div>
+      </div>
+      <div class="function-card">
+        <div class="fc-name">SCALE</div>
+        <div class="fc-q">How to grow</div>
+        <div class="fc-detail">Campaign waves, partner co-sell.</div>
+      </div>
+    </div>
+
+    <div class="questions-block">
+      <h3>What each function answers:</h3>
+      <div class="question-row">
+        <div class="q-tag">TARGET</div>
+        <div class="q-text">If we ran out of leads tomorrow, do we know exactly which 100 companies to call?</div>
+      </div>
+      <div class="question-row">
+        <div class="q-tag">ENGAGE</div>
+        <div class="q-text">When we call them, do we know what to say — by industry, by role, by trigger?</div>
+      </div>
+      <div class="question-row">
+        <div class="q-tag">CLOSE</div>
+        <div class="q-text">When the deal lands in pipeline, is there one way to qualify, advance, and price it?</div>
+      </div>
+      <div class="question-row">
+        <div class="q-tag">GOVERN</div>
+        <div class="q-text">When the week ends, do we know what moved, what slipped, and why?</div>
+      </div>
+      <div class="question-row">
+        <div class="q-tag">SCALE</div>
+        <div class="q-text">When we want to grow 2× without doubling headcount, do we know which lever to pull?</div>
+      </div>
+    </div>
+
+    <div class="gap-line">If the answer to any of these is <em>"not really"</em> — the engine has a gap.</div>
+  </div>
+</section>
+
+<!-- ============ WHAT GETS INSTALLED ============ -->
+<section class="section alt" id="install">
+  <div class="container">
+    <div class="section-banner">
+      <h2>WHAT GETS INSTALLED</h2>
+      <div class="subtitle">The Sales Operating Model is a working kit, not a slide deck.</div>
+    </div>
+
+    <p style="color: var(--slate); margin-bottom: 32px; font-size: 0.98rem; line-height: 1.6;">When SIRTIKA installs the SOM, the client receives a working set of templates, playbooks, dashboards, and review files — organised by function. Each one is filled in for the client and handed over to the team that will run it.</p>
+
+    <div class="install-grid">
+      <div class="install-col">
+        <div class="head">TARGET</div>
+        <ul>
+          <li>ICP definition</li>
+          <li>Account list (tiered)</li>
+          <li>Buyer persona maps</li>
+          <li>Industry briefings</li>
+        </ul>
+      </div>
+      <div class="install-col">
+        <div class="head">ENGAGE</div>
+        <ul>
+          <li>Inside Sales Playbook</li>
+          <li>ISE Pitch Deck</li>
+          <li>Industry Pitch Decks</li>
+          <li>Company Deck</li>
+          <li>CXO Conversation Playbook</li>
+        </ul>
+      </div>
+      <div class="install-col">
+        <div class="head">CLOSE</div>
+        <ul>
+          <li>Pipeline Stage-Gate</li>
+          <li>Engagement Proposal template</li>
+          <li>Pricing Guidelines</li>
+          <li>Objection Handling Playbook</li>
+          <li>Deal Acceleration Plan</li>
+        </ul>
+      </div>
+      <div class="install-col">
+        <div class="head">GOVERN</div>
+        <ul>
+          <li>Weekly Pipeline Review</li>
+          <li>Weekly Lead Gen Review</li>
+          <li>Monthly Dashboard Data Forms</li>
+          <li>Monthly CEO Dashboard</li>
+          <li>Governance Charter</li>
+        </ul>
+      </div>
+      <div class="install-col">
+        <div class="head">SCALE</div>
+        <ul>
+          <li>Sales Forecasting + Demand Calculator</li>
+          <li>Month 2 Execution Plan</li>
+          <li>Campaign Calendar + KPIs</li>
+          <li>Partner Co-Sell Strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="install-note">
+      <div class="head">Universal kit. Tailored per client.</div>
+      <p>Same framework, every engagement. Filled in with the client's accounts, personas, pricing, and proof points. Handed over to the team that runs it — not kept by the consultant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO THIS IS FOR ============ -->
+<section class="section" id="who">
+  <div class="container">
+    <div class="section-banner">
+      <h2>WHO THIS IS FOR</h2>
+      <div class="subtitle">If any of the lines below sound like your business, we should talk.</div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-item">Pipeline conversations feel more like opinions than data.</div>
+      <div class="checklist-item">Hiring a salesperson is followed by 6 months of "figuring it out."</div>
+      <div class="checklist-item">The CRM is full of activity, but you cannot tell which deals will close.</div>
+      <div class="checklist-item">Outbound happens in bursts, then quietly stops.</div>
+      <div class="checklist-item">Different team members describe the sales process differently.</div>
+      <div class="checklist-item">You are about to grow the team and want a system before the people arrive.</div>
+      <div class="checklist-item">You are an existing CEO who wants the next 12 months on a calendar — not in a head.</div>
+    </div>
+
+    <!-- HOW WE WORK -->
+    <h3 style="margin-top: 56px; color: var(--gold); font-weight: 800; letter-spacing: 2px; font-size: 0.85rem;">HOW WE WORK</h3>
+
+    <div class="process-row">
+      <div class="process-card">
+        <div class="process-num">1</div>
+        <h4>DIAGNOSYS</h4>
+        <div class="process-tag">Where is the engine today</div>
+        <p>A structured maturity assessment across the five functions. Gaps, priorities, and a 90-day plan.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">2</div>
+        <h4>INSTALL</h4>
+        <div class="process-tag">Build the operating system</div>
+        <p>Universal kit, tailored. Templates, playbooks, dashboards, review files — installed and trained in.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">3</div>
+        <h4>RUN</h4>
+        <div class="process-tag">Operate it with you</div>
+        <p>Fractional CGO engagement. Weekly cadence, monthly CEO review, quarterly recalibration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="start">
+  <div class="cta-inner">
+    <h2>Start with a 60-minute conversation.</h2>
+    <div class="lead">We listen to where the engine is today. We tell you, in plain language, what would change in the next 90 days. Then you decide.</div>
+    <a href="mailto:n.suri@sirtika.com?subject=SIRTIKA%20SOM%20Conversation" class="cta-btn">Book the Conversation →</a>
+    <div class="cta-contact">
+      <a href="mailto:n.suri@sirtika.com">n.suri@sirtika.com</a> &middot; <a href="https://www.sirtika.com">www.sirtika.com</a>
+      <div class="author">Naveenn Suri &middot; SIRTIKA™ Revenue Growth Architecture</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div>
+    <a href="mailto:n.suri@sirtika.com">n.suri@sirtika.com</a> &middot;
+    <a href="https://www.sirtika.com">www.sirtika.com</a>
+  </div>
+  <div class="meta">CONFIDENTIAL &middot; &copy; SIRTIKA™ Revenue Growth Architecture</div>
+</footer>
+
+</body>
+</html>
